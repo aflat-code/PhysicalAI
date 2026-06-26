@@ -1,24 +1,83 @@
 # PhysicalAI
 
-Local learning environment for Physical AI experiments on this Mac.
+Local uv-based learning environment for Physical AI, LeRobot, SmolVLA, and
+LIBERO on macOS.
 
-The first target is a uv-managed LeRobot workspace for learning the flow from
-dataset inspection to SmolVLA inference and, where practical on macOS, LIBERO
-experiments.
+The first notebook teaches the flow from robot observations to VLA action
+chunks:
 
-## Setup
-
-```bash
-uv init --python 3.12
-uv add "lerobot[smolvla]==0.5.1" jupyterlab ipykernel matplotlib imageio
+```text
+images + proprio + language
+  -> LeRobot preprocess
+  -> SmolVLA
+  -> action chunk
+  -> postprocess
+  -> LIBERO rollout / analysis
 ```
 
-Run commands through uv:
+## Quick Start
+
+Clone the repository and install the locked uv environment.
 
 ```bash
-uv run python main.py
+git clone https://github.com/aflat-code/PhysicalAI.git
+cd PhysicalAI
+uv sync
+```
+
+Set up the LIBERO source tree and local LIBERO config. These files are kept out
+of Git because they are local dependencies and generated paths.
+
+```bash
+uv run python scripts/setup_libero_source.py
+```
+
+Check the environment.
+
+```bash
+uv run python scripts/check_env.py
+```
+
+Open JupyterLab.
+
+```bash
+JUPYTER_DATA_DIR="$PWD/.jupyter/data" \
+JUPYTER_CONFIG_DIR="$PWD/.jupyter/config" \
+JUPYTER_RUNTIME_DIR="$PWD/.jupyter/runtime" \
+IPYTHONDIR="$PWD/.ipython" \
 uv run jupyter lab
 ```
 
-This repository intentionally keeps local environments, uv caches, downloaded
-datasets, model weights, and generated videos out of Git.
+Then open:
+
+```text
+notebooks/01_lerobot_smolvla_libero_local.ipynb
+```
+
+## Notes for macOS
+
+This environment is optimized for learning and inspection on a Mac. The
+notebook starts with lightweight import and shape checks. Hugging Face dataset
+downloads and SmolVLA checkpoint downloads are controlled by explicit flags in
+the notebook.
+
+Large files are intentionally not committed:
+
+- `.venv/`
+- `.uv-cache/`
+- `.uv-python/`
+- `.libero/`
+- `.cache/`
+- `third_party/`
+- `data/`
+- `models/`
+- generated rollout videos
+
+## Useful Commands
+
+```bash
+uv run python main.py
+uv run python scripts/check_env.py
+uv run jupyter lab
+git status --short
+```

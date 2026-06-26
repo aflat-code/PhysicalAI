@@ -3,4 +3,17 @@ name = "physicalai"
 version = "0.1.0"
 description = "A local uv-based learning environment for Physical AI, LeRobot, SmolVLA, and LIBERO."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "bddl==1.0.1",
+    "easydict==1.9",
+    "future==0.18.2",
+    "gym==0.25.2",
+    "imageio>=2.37.3",
+    "imageio-ffmpeg>=0.6.0",
+    "ipykernel>=7.3.0",
+    "jupyterlab>=4.6.0",
+    "lerobot[libero,smolvla]==0.5.1",
+    "matplotlib>=3.11.0",
+    "pandas>=2.3.3",
+    "robosuite==1.4.0",
+]

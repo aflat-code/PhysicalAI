@@ -12,6 +12,11 @@ __pycache__/
 .venv/
 .uv-cache/
 .uv-python/
+.libero/
+.cache/
+.jupyter/
+.ipython/
+third_party/
 
 # Notebooks
 .ipynb_checkpoints/

@@ -54,6 +54,14 @@ Then open:
 notebooks/01_lerobot_smolvla_libero_local.ipynb
 ```
 
+The notebook includes a lightweight LIBERO simulator run by default:
+
+- create a `LiberoEnv`
+- inspect `reset()` observations
+- convert simulator observations into LeRobot policy inputs
+- call `env.step(action)`
+- save a short zero-action rollout video under `outputs/`
+
 ## Notes for macOS
 
 This environment is optimized for learning and inspection on a Mac. The

@@ -1,0 +1,23 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# uv / local environments
+.venv/
+.uv-cache/
+.uv-python/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Local outputs and downloaded assets
+outputs/
+data/
+models/
+rollout_ep*.mp4

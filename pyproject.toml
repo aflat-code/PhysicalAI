@@ -1,0 +1,6 @@
+[project]
+name = "physicalai"
+version = "0.1.0"
+description = "A local uv-based learning environment for Physical AI, LeRobot, SmolVLA, and LIBERO."
+requires-python = ">=3.12"
+dependencies = []

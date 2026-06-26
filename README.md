@@ -52,6 +52,7 @@ Then open:
 
 ```text
 notebooks/01_lerobot_smolvla_libero_local.ipynb
+notebooks/02_robot_learning_tutorial_ja.ipynb
 ```
 
 The notebook includes a lightweight LIBERO simulator run by default:
@@ -61,6 +62,12 @@ The notebook includes a lightweight LIBERO simulator run by default:
 - convert simulator observations into LeRobot policy inputs
 - call `env.step(action)`
 - save a short zero-action rollout video under `outputs/`
+
+The second notebook is a Japanese robot-learning tutorial based on the LeRobot
+Robot Learning Tutorial. It supports two training profiles:
+
+- `light`: default Mac-friendly mode with a tiny imitation-learning example
+- `full`: optional real `LeRobotDataset` + ACT training path for heavier runs
 
 ## Notes for macOS
 
